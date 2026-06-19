@@ -18,7 +18,7 @@ export default function Navbar() {
               href='#contact '
               className='hover:text-red-500 transition-all duration-200'
             >
-              Contct
+              Contact
             </a>
           </div>
         </div>
