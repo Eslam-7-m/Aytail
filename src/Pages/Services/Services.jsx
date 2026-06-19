@@ -86,7 +86,7 @@ prices`,
 range of carefully selected sites in strategic and high-potential areas.
 ▪ Our services include:
 ▪ Retail Location Sourcing.
-▪ Site Selection and Evaluation.
+site Selection and Evaluation.
 ▪ Market and Area Assessment.
 ▪ Expansion Planning Support.
 ▪ Negotiation Assistance.
@@ -134,28 +134,38 @@ export default function Services() {
           ))}
         </div>
       </section>
+
       {selectedService && (
-        <div className='fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm'>
-          <div className='w-[90%] max-w-lg rounded-3xl border border-white/10 bg-[#0B0F1A] p-8 text-white'>
-            <h2 className='text-3xl font-bold text-red-500 mb-4'>
+        <div
+          className='fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4'
+          onClick={() => setSelectedService(null)}
+        >
+          <div
+            className='w-[90%] max-w-lg rounded-3xl border border-white/10 bg-[#0B0F1A] p-6 md:p-8 text-white flex flex-col max-h-[85vh]'
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className='text-2xl md:text-3xl font-bold text-red-500 mb-4 shrink-0'>
               {selectedService.title}
             </h2>
-
-            <ul className='space-y-2 text-gray-300'>
-              {selectedService.description
-                .split('▪')
-                .filter((item) => item.trim() !== '')
-                .map((item, index) => (
-                  <li key={index} className='flex gap-2'>
-                    <span className='text-red-500'>•</span>
-                    <span>{item.trim()}</span>
-                  </li>
-                ))}
-            </ul>
+            <div className='overflow-y-auto pr-2 space-y-2 text-gray-300 flex-1 custom-scrollbar'>
+              <ul className='space-y-2'>
+                {selectedService.description
+                  .split('▪')
+                  .filter((item) => item.trim() !== '')
+                  .map((item, index) => (
+                    <li key={index} className='flex gap-2 items-start'>
+                      <span className='text-red-500 mt-1 shrink-0'>•</span>
+                      <span className='text-sm md:text-base leading-relaxed'>
+                        {item.trim()}
+                      </span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
 
             <button
               onClick={() => setSelectedService(null)}
-              className='px-6 py-3 bg-red-500 rounded-xl hover:bg-red-600 transitionall duration-300 mt-6 cursor-pointer'
+              className='w-full md:w-auto px-6 py-3 bg-red-500 rounded-xl hover:bg-red-600 transition-all duration-300 mt-6 cursor-pointer shrink-0 text-center font-semibold'
             >
               Close
             </button>
